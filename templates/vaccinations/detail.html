@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Vaccination{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Vaccination #{{ v[0] }}</h2>
+
+<div class="card bg-dark p-4">
+    <h4>Élève : {{ v[1] }} {{ v[2] }}</h4>
+    <h5>Personnel : {{ v[3] }} {{ v[4] }}</h5>
+    <hr>
+    <p><strong>Vaccin :</strong> {{ v[5] }}</p>
+    <p><strong>Date :</strong> {{ v[6] }}</p>
+    <p><strong>Rappel :</strong> {{ 'Oui' if v[7] == 'oui' else 'Non' }}</p>
+</div>
+
+<a href="/vaccinations" class="btn btn-secondary mt-3">Retour</a>
+
+{% endblock %}

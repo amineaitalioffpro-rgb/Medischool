@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Ajouter Vaccination{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Ajouter une vaccination</h2>
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label">Élève</label>
+        <select name="id_eleve" class="form-control" required>
+            <option value="">Choisir...</option>
+            {% for e in eleves %}
+                <option value="{{ e[0] }}">{{ e[1] }} {{ e[2] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Personnel médical</label>
+        <select name="id_personnel" class="form-control" required>
+            <option value="">Choisir...</option>
+            {% for p in personnels %}
+                <option value="{{ p[0] }}">{{ p[1] }} {{ p[2] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Nom du vaccin</label>
+        <input name="nom_vaccin" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Date du vaccin</label>
+        <input type="date" name="date_vaccin" class="form-control" required>
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Rappel ?</label>
+        <select name="rappel_necessaire" class="form-control">
+            <option value="non">Non</option>
+            <option value="oui">Oui</option>
+        </select>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-primary">Enregistrer</button>
+        <a href="/vaccinations" class="btn btn-secondary">Annuler</a>
+    </div>
+
+</form>
+{% endblock %}

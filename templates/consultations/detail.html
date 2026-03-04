@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Consultation{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Consultation #{{ c[0] }}</h2>
+
+<div class="card bg-dark p-4">
+    <h4>Élève : {{ c[1] }} {{ c[2] }}</h4>
+    <h5>Personnel : {{ c[3] }} {{ c[4] }}</h5>
+    <hr>
+    <p><strong>Date :</strong> {{ c[5] }}</p>
+    <p><strong>Motif :</strong> {{ c[6] }}</p>
+    <p><strong>Diagnostic :</strong> {{ c[7] }}</p>
+    <p><strong>Tension :</strong> {{ c[8] }}</p>
+    <p><strong>Température :</strong> {{ c[9] }} °C</p>
+</div>
+
+<a href="/consultations" class="btn btn-secondary mt-3">Retour</a>
+
+{% endblock %}

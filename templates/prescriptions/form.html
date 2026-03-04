@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Ajouter Prescription{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Ajouter une prescription</h2>
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label">Consultation</label>
+        <select name="id_consultation" class="form-control" required>
+            <option value="">Choisir...</option>
+            {% for c in consultations %}
+                <option value="{{ c[0] }}">
+                    Consultation #{{ c[0] }} — {{ c[1] }} {{ c[2] }} ({{ c[3] }})
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Instructions</label>
+        <textarea name="instructions" rows="4" class="form-control" required></textarea>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-primary">Enregistrer</button>
+        <a href="/prescriptions" class="btn btn-secondary">Annuler</a>
+    </div>
+
+</form>
+
+{% endblock %}

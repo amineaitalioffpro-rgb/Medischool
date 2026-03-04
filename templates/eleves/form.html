@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Ajouter élève{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Ajouter un élève</h2>
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label">Nom</label>
+        <input name="nom" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Prénom</label>
+        <input name="prenom" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Date de naissance</label>
+        <input name="date_naissance" type="date" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Classe</label>
+        <input name="classe" class="form-control">
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Sexe</label>
+        <select name="sexe" class="form-select">
+            <option value="M">M</option>
+            <option value="F">F</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Groupe sanguin</label>
+        <select name="grp_sanguin" class="form-select">
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Téléphone parent</label>
+        <input name="telephone_parent" class="form-control">
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-primary">Enregistrer</button>
+        <a href="/eleves" class="btn btn-secondary">Annuler</a>
+    </div>
+
+</form>
+{% endblock %}

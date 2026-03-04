@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dossier Médical{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Dossier Médical #{{ dossier[0] }}</h2>
+
+<div class="card bg-dark p-4">
+    <h4>Élève : {{ dossier[1] }} {{ dossier[2] }}</h4>
+    <hr>
+    <p><strong>Antécédents :</strong> {{ dossier[3] }}</p>
+    <p><strong>Allergies :</strong> {{ dossier[4] }}</p>
+    <p><strong>Note médicale :</strong> {{ dossier[5] }}/10</p>
+</div>
+
+<a href="/dossiers" class="btn btn-secondary mt-3">Retour</a>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Prescriptions{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Prescriptions</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('prescriptions.ajouter_prescription') }}" class="btn btn-success">+ Ajouter</a>
+</div>
+
+<table class="table table-dark table-striped text-center">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Consultation</th>
+            <th>Élève</th>
+            <th>Instructions</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in prescriptions %}
+        <tr>
+            <td>{{ p[0] }}</td>
+            <td>#{{ p[1] }}</td>
+            <td>{{ p[2] }} {{ p[3] }}</td>
+            <td>{{ p[4] }}</td>
+            <td>
+                <!-- BOUTON MODIFIER -->
+                <a href="{{ url_for('prescriptions.modifier_prescription', id_prescription=p[0]) }}"
+                   class="btn btn-warning btn-sm">
+                   Modifier
+                </a>
+
+                <!-- BOUTON SUPPRIMER -->
+                <a href="{{ url_for('prescriptions.supprimer_prescription', id_prescription=p[0]) }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Supprimer cette prescription ?')">
+                   Supprimer
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

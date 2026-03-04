@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Vaccinations{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Vaccinations</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('vaccinations.ajouter_vaccination') }}" class="btn btn-success">+ Ajouter</a>
+</div>
+
+<table class="table table-dark table-striped text-center">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Élève</th>
+            <th>Personnel</th>
+            <th>Vaccin</th>
+            <th>Date</th>
+            <th>Rappel</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for v in vaccinations %}
+        <tr>
+            <td>{{ v[0] }}</td>
+            <td>{{ v[1] }} {{ v[2] }}</td>
+            <td>{{ v[3] }} {{ v[4] }}</td>
+            <td>{{ v[5] }}</td>
+            <td>{{ v[6] }}</td>
+            <td>{{ 'Oui' if v[7] == 'oui' else 'Non' }}</td>
+            <td>
+                <a class="btn btn-warning btn-sm" 
+                   href="{{ url_for('vaccinations.modifier_vaccination', id_vaccination=v[0]) }}">
+                   Modifier
+                </a>
+
+                <a class="btn btn-danger btn-sm"
+                   href="{{ url_for('vaccinations.supprimer_vaccination', id_vaccination=v[0]) }}"
+                   onclick="return confirm('Supprimer ?')">
+                   Supprimer
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

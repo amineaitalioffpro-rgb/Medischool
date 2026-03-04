@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Ajouter Consultation{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Ajouter une consultation</h2>
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label">Élève</label>
+        <select name="id_eleve" class="form-control" required>
+            <option value="">Choisir...</option>
+            {% for e in eleves %}
+                <option value="{{ e[0] }}">{{ e[1] }} {{ e[2] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Personnel médical</label>
+        <select name="id_personnel" class="form-control" required>
+            <option value="">Choisir...</option>
+            {% for p in personnels %}
+                <option value="{{ p[0] }}">{{ p[1] }} {{ p[2] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Date</label>
+        <input type="date" name="date_consultation" class="form-control" required>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Diagnostic</label>
+        <textarea name="diagnostic" class="form-control" required></textarea>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Traitement</label>
+        <textarea name="traitement" class="form-control"></textarea>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-primary">Enregistrer</button>
+        <a href="/consultations" class="btn btn-secondary">Annuler</a>
+    </div>
+
+</form>
+
+{% endblock %}

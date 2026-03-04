@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dossiers Médicaux{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Dossiers Médicaux</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('dossiers.ajouter_dossier') }}" class="btn btn-success">+ Ajouter</a>
+</div>
+
+<table class="table table-dark table-striped text-center">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Élève</th>
+            <th>Antécédents</th>
+            <th>Allergies</th>
+            <th>Note</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in dossiers %}
+        <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }} {{ d[2] }}</td>
+            <td>{{ d[3] }}</td>
+            <td>{{ d[4] }}</td>
+            <td>{{ d[5] }}/10</td>
+            <td>
+                <!-- 🟡 Bouton MODIFIER -->
+                <a href="{{ url_for('dossiers.modifier_dossier', id_dossier=d[0]) }}" 
+                   class="btn btn-warning btn-sm">
+                    Modifier
+                </a>
+
+                <!-- 🔴 Bouton SUPPRIMER -->
+                <a href="{{ url_for('dossiers.supprimer_dossier', id_dossier=d[0]) }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Supprimer ?')">
+                    Supprimer
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

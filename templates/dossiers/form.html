@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un dossier{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Ajouter un dossier médical</h2>
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label">Élève</label>
+        <select class="form-control" name="id_eleve" required>
+            <option value="">Choisir un élève...</option>
+            {% for e in eleves %}
+                <option value="{{ e[0] }}">{{ e[1] }} {{ e[2] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Antécédents</label>
+        <textarea name="antecedents" class="form-control"></textarea>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Allergies</label>
+        <textarea name="allergies" class="form-control"></textarea>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Note médicale (1–10)</label>
+        <input name="note_medicale" type="number" min="1" max="10" class="form-control" required>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-primary">Enregistrer</button>
+        <a href="/dossiers" class="btn btn-secondary">Annuler</a>
+    </div>
+
+</form>
+
+{% endblock %}

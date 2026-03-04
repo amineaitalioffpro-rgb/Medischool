@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Prescription{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Prescription #{{ p[0] }}</h2>
+
+<div class="card bg-dark p-4">
+    <h4>Élève : {{ p[2] }} {{ p[3] }}</h4>
+    <p><strong>Consultation :</strong> #{{ p[1] }}</p>
+    <p><strong>Diagnostic :</strong> {{ p[4] }}</p>
+    <hr>
+    <p><strong>Instructions :</strong> {{ p[5] }}</p>
+</div>
+
+<a href="/prescriptions" class="btn btn-secondary mt-3">Retour</a>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Personnel Médical{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Personnel Médical</h2>
+
+<div class="d-flex justify-content-end mb-3">
+  <a href="{{ url_for('personnel.ajouter_personnel') }}" class="btn btn-success">+ Ajouter</a>
+</div>
+
+<table class="table table-dark table-striped text-center">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nom & Prénom</th>
+      <th>Grade</th>
+      <th>Téléphone</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in personnels %}
+    <tr>
+      <td>{{ p.id_personnel }}</td>
+      <td>{{ p.nom }} {{ p.prenom }}</td>
+      <td>{{ p.grade }}</td>
+      <td>{{ p.telephone }}</td>
+      <td>{{ p.email }}</td>
+      <td>
+        <a href="{{ url_for('personnel.modifier_personnel', id_personnel=p.id_personnel) }}" class="btn btn-warning btn-sm">✏</a>
+        <a href="{{ url_for('personnel.supprimer_personnel', id_personnel=p.id_personnel) }}" class="btn btn-danger btn-sm"
+           onclick="return confirm('Supprimer ce personnel ?')">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center g-4">
+
+  <!-- Élèves -->
+  <div class="col-md-3">
+    <a href="/eleves" class="text-decoration-none">
+      <div class="panel-box text-center">
+        <i class="fa-solid fa-users panel-icon"></i>
+        <h4 class="fw-bold mt-3">Élèves</h4>
+        <p>Gestion des élèves</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Dossiers Médicaux -->
+  <div class="col-md-3">
+    <a href="/dossiers" class="text-decoration-none">
+      <div class="panel-box text-center">
+        <i class="fa-solid fa-file-medical panel-icon"></i>
+        <h4 class="fw-bold mt-3">Dossiers</h4>
+        <p>Antécédents & santé</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Consultations -->
+  <div class="col-md-3">
+    <a href="/consultations" class="text-decoration-none">
+      <div class="panel-box text-center">
+        <i class="fa-solid fa-stethoscope panel-icon"></i>
+        <h4 class="fw-bold mt-3">Consultations</h4>
+        <p>Suivi médical</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Vaccinations -->
+  <div class="col-md-3">
+    <a href="/vaccinations" class="text-decoration-none">
+      <div class="panel-box text-center">
+        <i class="fa-solid fa-syringe panel-icon"></i>
+        <h4 class="fw-bold mt-3">Vaccinations</h4>
+        <p>Registre vaccinal</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Prescriptions -->
+  <div class="col-md-3">
+    <a href="/prescriptions" class="text-decoration-none">
+      <div class="panel-box text-center">
+        <i class="fa-solid fa-prescription-bottle panel-icon"></i>
+        <h4 class="fw-bold mt-3">Prescriptions</h4>
+        <p>Ordonnances & traitements</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Personnel Médical -->
+  <div class="col-md-3">
+    <a href="/personnel" class="text-decoration-none">
+      <div class="panel-box text-center">
+        <i class="fa-solid fa-user-doctor panel-icon"></i>
+        <h4 class="fw-bold mt-3">Personnel Médical</h4>
+        <p>Gérer le staff</p>
+      </div>
+    </a>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Consultations{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Consultations</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('consultations.ajouter_consultation') }}" class="btn btn-success">+ Ajouter</a>
+</div>
+
+<table class="table table-dark table-striped text-center">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Élève</th>
+            <th>Personnel</th>
+            <th>Date</th>
+            <th>Motif</th>
+            <th>Diagnostic</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for x in consultations %}
+        <tr>
+            <td>{{ x[0] }}</td>
+            <td>{{ x[1] }} {{ x[2] }}</td>
+            <td>{{ x[3] }} {{ x[4] }}</td>
+            <td>{{ x[5] }}</td>
+            <td>{{ x[6] }}</td>
+            <td>{{ x[7] }}</td>
+            <td>
+
+                <!-- 🟡 Bouton MODIFIER -->
+                <a href="{{ url_for('consultations.modifier_consultation', id_consultation=x[0]) }}"
+                   class="btn btn-warning btn-sm">
+                    Modifier
+                </a>
+
+                <!-- 🔴 Bouton SUPPRIMER -->
+                <a href="{{ url_for('consultations.supprimer_consultation', id_consultation=x[0]) }}"
+                   onclick="return confirm('Supprimer ?')"
+                   class="btn btn-danger btn-sm">
+                    Supprimer
+                </a>
+
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
